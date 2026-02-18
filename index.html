@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramazon Taqvimi 2026 - Toshkent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0d3328;
+            --primary-light: #1e5631;
+            --secondary: #d4af37;
+            --accent: #f4e4c1;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0d3328 0%, #1a4d3a 50%, #0d3328 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Pattern */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header Section with Image */
+        .header {
+            text-align: center;
+            padding: 3rem 1rem;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .header-image {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--secondary) 0%, #f4e4c1 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.5); }
+            50% { box-shadow: 0 0 60px rgba(212, 175, 55, 0.8); }
+        }
+
+        .header h1 {
+            font-family: 'Scheherazade New', serif;
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .header .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .header-badge {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .header-badge .icon {
+            font-size: 1.5rem;
+        }
+
+        /* Main Calendar Grid */
+        .calendar-wrapper {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Day Card */
+        .day-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(212, 175, 55, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-color: var(--secondary);
+        }
+
+        .day-card:hover::before {
+            opacity: 1;
+        }
+
+        .day-card.juma {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-color: var(--secondary);
+        }
+
+        .day-card.today {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.3) 0%, rgba(212, 175, 55, 0.1) 100%);
+            border: 2px solid var(--secondary);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .day-card.today::after {
+            content: 'BUGUN';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .day-number {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+            background: linear-gradient(135deg, #fff 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .day-info {
+            text-align: right;
+        }
+
+        .day-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .day-date {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .day-times {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .time-box {
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .time-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .time-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            font-family: 'Inter', monospace;
+        }
+
+        /* Decorative Elements */
+        .decoration {
+            position: absolute;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .decoration.moon {
+            top: 10px;
+            left: 10px;
+            font-size: 2rem;
+        }
+
+        .decoration.star {
+            bottom: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .progress-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .progress-container {
+            background: rgba(0,0,0,0.3);
+            border-radius: 50px;
+            height: 30px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-light) 0%, var(--secondary) 100%);
+            border-radius: 50px;
+            transition: width 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 0.25rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, transparent 100%);
+            border-radius: 30px;
+            margin-top: 2rem;
+        }
+
+        .footer-image {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--glass);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            border: 2px solid var(--glass-border);
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 1rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .footer-dua {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-top: 1.5rem;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .calendar-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-info {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .day-times {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header fade-in">
+            <div class="header-image">🌙</div>
+            <h1>Ramazon Taqvimi</h1>
+            <div class="arabic">رمضان كريم</div>
+            <div class="header-info">
+                <div class="header-badge">
+                    <span class="icon">📍</span>
+                    <span>Toshkent</span>
+                </div>
+                <div class="header-badge">
+                    <span class="icon">📅</span>
+                    <span>19 Fevral - 20 Mart 2026</span>
+                </div>
+                <div class="header-badge">
+                    <span class="icon">🕌</span>
+                    <span>1447 Hijriy</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress -->
+        <div class="progress-section fade-in stagger-1">
+            <h2 class="progress-title">Ramazon Progressi</h2>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+            </div>
+            <div class="progress-stats">
+                <div class="stat">
+                    <div class="stat-value" id="daysPassed">0</div>
+                    <div class="stat-label">O'tgan kunlar</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">30</div>
+                    <div class="stat-label">Jami kunlar</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="daysLeft">30</div>
+                    <div class="stat-label">Qolgan kunlar</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendar Grid -->
+        <div class="calendar-wrapper fade-in stagger-2">
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Cards will be generated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer fade-in stagger-3">
+            <div class="footer-image">🤲</div>
+            <p class="footer-text">
+                Ramazonning birinchi o'n kunligi rahmat, ikkinchisi mag'firat, 
+                uchinchisi do'zaxdan ozod etishdir.
+            </p>
+            <p class="footer-dua">
+                «Allohumma laka sumtu va bika amantu va a'layka tavakkaltu 
+                va a'la rizqika aftartu»
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Generate stars
+        function generateStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.opacity = Math.random();
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Calendar data
+        const calendarData = [
+            { day: 1, weekDay: "Payshanba", date: "19-fevral", saharlik: "05:54", iftorlik: "18:05", isJuma: false },
+            { day: 2, weekDay: "Juma", date: "20-fevral", saharlik: "05:53", iftorlik: "18:07", isJuma: true },
+            { day: 3, weekDay: "Shanba", date: "21-fevral", saharlik: "05:51", iftorlik: "18:08", isJuma: false },
+            { day: 4, weekDay: "Yakshanba", date: "22-fevral", saharlik: "05:50", iftorlik: "18:09", isJuma: false },
+            { day: 5, weekDay: "Dushanba", date: "23-fevral", saharlik: "05:49", iftorlik: "18:10", isJuma: false },
+            { day: 6, weekDay: "Seshanba", date: "24-fevral", saharlik: "05:47", iftorlik: "18:11", isJuma: false },
+            { day: 7, weekDay: "Chorshanba", date: "25-fevral", saharlik: "05:46", iftorlik: "18:13", isJuma: false },
+            { day: 8, weekDay: "Payshanba", date: "26-fevral", saharlik: "05:44", iftorlik: "18:14", isJuma: false },
+            { day: 9, weekDay: "Juma", date: "27-fevral", saharlik: "05:43", iftorlik: "18:15", isJuma: true },
+            { day: 10, weekDay: "Shanba", date: "28-fevral", saharlik: "05:41", iftorlik: "18:16", isJuma: false },
+            { day: 11, weekDay: "Yakshanba", date: "1-mart", saharlik: "05:40", iftorlik: "18:17", isJuma: false },
+            { day: 12, weekDay: "Dushanba", date: "2-mart", saharlik: "05:38", iftorlik: "18:19", isJuma: false },
+            { day: 13, weekDay: "Seshanba", date: "3-mart", saharlik: "05:37", iftorlik: "18:20", isJuma: false },
+            { day: 14, weekDay: "Chorshanba", date: "4-mart", saharlik: "05:35", iftorlik: "18:21", isJuma: false },
+            { day: 15, weekDay: "Payshanba", date: "5-mart", saharlik: "05:34", iftorlik: "18:22", isJuma: false },
+            { day: 16, weekDay: "Juma", date: "6-mart", saharlik: "05:32", iftorlik: "18:23", isJuma: true },
+            { day: 17, weekDay: "Shanba", date: "7-mart", saharlik: "05:31", iftorlik: "18:24", isJuma: false },
+            { day: 18, weekDay: "Yakshanba", date: "8-mart", saharlik: "05:29", iftorlik: "18:25", isJuma: false },
+            { day: 19, weekDay: "Dushanba", date: "9-mart", saharlik: "05:27", iftorlik: "18:27", isJuma: false },
+            { day: 20, weekDay: "Seshanba", date: "10-mart", saharlik: "05:26", iftorlik: "18:28", isJuma: false },
+            { day: 21, weekDay: "Chorshanba", date: "11-mart", saharlik: "05:24", iftorlik: "18:29", isJuma: false },
+            { day: 22, weekDay: "Payshanba", date: "12-mart", saharlik: "05:22", iftorlik: "18:30", isJuma: false },
+            { day: 23, weekDay: "Juma", date: "13-mart", saharlik: "05:21", iftorlik: "18:31", isJuma: true },
+            { day: 24, weekDay: "Shanba", date: "14-mart", saharlik: "05:19", iftorlik: "18:32", isJuma: false },
+            { day: 25, weekDay: "Yakshanba", date: "15-mart", saharlik: "05:17", iftorlik: "18:33", isJuma: false },
+            { day: 26, weekDay: "Dushanba", date: "16-mart", saharlik: "05:15", iftorlik: "18:34", isJuma: false },
+            { day: 27, weekDay: "Seshanba", date: "17-mart", saharlik: "05:14", iftorlik: "18:35", isJuma: false },
+            { day: 28, weekDay: "Chorshanba", date: "18-mart", saharlik: "05:12", iftorlik: "18:37", isJuma: false },
+            { day: 29, weekDay: "Payshanba", date: "19-mart", saharlik: "05:10", iftorlik: "18:38", isJuma: false },
+            { day: 30, weekDay: "Juma", date: "20-mart", saharlik: "05:08", iftorlik: "18:39", isJuma: true }
+        ];
+
+        // Generate calendar cards
+        function generateCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const today = new Date();
+            const currentYear = today.getFullYear();
+            const currentMonth = today.getMonth();
+            const currentDate = today.getDate();
+
+            let isRamadan = false;
+            let todayDay = null;
+
+            if (currentYear === 2026) {
+                if ((currentMonth === 1 && currentDate >= 19) || (currentMonth === 2 && currentDate <= 20)) {
+                    isRamadan = true;
+                    if (currentMonth === 1) {
+                        todayDay = currentDate - 18;
+                    } else {
+                        todayDay = currentDate + 10;
+                    }
+                }
+            }
+
+            calendarData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'day-card fade-in';
+                card.style.animationDelay = (index * 0.05) + 's';
+
+                if (item.isJuma) {
+                    card.classList.add('juma');
+                }
+
+                if (isRamadan && item.day === todayDay) {
+                    card.classList.add('today');
+                }
+
+                card.innerHTML = `
+                    <div class="decoration moon">☪</div>
+                    <div class="decoration star">✨</div>
+                    <div class="day-header">
+                        <div class="day-number">${item.day}</div>
+                        <div class="day-info">
+                            <div class="day-name">${item.weekDay}</div>
+                            <div class="day-date">${item.date}</div>
+                        </div>
+                    </div>
+                    <div class="day-times">
+                        <div class="time-box">
+                            <div class="time-label">
+                                <span>🌅</span>
+                                <span>Saharlik</span>
+                            </div>
+                            <div class="time-value">${item.saharlik}</div>
+                        </div>
+                        <div class="time-box">
+                            <div class="time-label">
+                                <span>🌙</span>
+                                <span>Iftorlik</span>
+                            </div>
+                            <div class="time-value">${item.iftorlik}</div>
+                        </div>
+                    </div>
+                `;
+
+                // Add click effect
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+
+                grid.appendChild(card);
+            });
+
+            // Update progress
+            if (isRamadan && todayDay) {
+                const progress = (todayDay / 30) * 100;
+                setTimeout(() => {
+                    document.getElementById('progressBar').style.width = progress + '%';
+                }, 500);
+                document.getElementById('daysPassed').textContent = todayDay;
+                document.getElementById('daysLeft').textContent = 30 - todayDay;
+            } else {
+                setTimeout(() => {
+                    document.getElementById('progressBar').style.width = '0%';
+                }, 500);
+            }
+        }
+
+        // Initialize
+        generateStars();
+        generateCalendar();
+    </script>
+</body>
+</html>
